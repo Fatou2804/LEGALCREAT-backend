@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LegalCreat — Tarifs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B1F3A;--paper:#FBF9F4;--brass:#B8862E;--brass-deep:#8f6a20;--slate:#4B5A70;--border:#E3E0D4;--card:#FFFFFF}
+*{box-sizing:border-box} body{margin:0;font-family:'Inter',Arial,sans-serif;background:var(--paper);color:var(--ink)}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600;letter-spacing:-.01em}
+.container{width:min(1100px,92%);margin:auto} a{color:inherit}
+header{background:rgba(251,249,244,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
+.nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:18px 0;gap:14px}
+.logo{font-family:'Fraunces',serif;font-weight:700;font-size:24px;text-decoration:none;color:var(--ink)} .logo span{color:var(--brass)}
+.menu{display:flex;gap:22px;flex-wrap:wrap;align-items:center} .menu a{text-decoration:none;color:var(--ink);font-size:14px;font-weight:500}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:2px;text-decoration:none;font-weight:600;font-size:14.5px;border:1px solid transparent;cursor:pointer}
+.btn-primary{background:var(--ink);color:#fff}
+.menu a.btn-primary{color:#fff}
+.hero{padding:56px 0 30px} h1{font-size:38px;margin:0 0 12px} .lead{font-size:17px;color:var(--slate);max-width:700px}
+.tabs{display:flex;gap:8px;margin:30px 0 40px;border-bottom:1px solid var(--border);padding-bottom:0}
+.tab-btn{background:none;border:none;font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--slate);padding:12px 6px;cursor:pointer;border-bottom:2px solid transparent;margin-right:22px}
+.tab-btn.active{color:var(--ink);border-bottom-color:var(--brass)}
+.panel{display:none} .panel.active{display:block}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tier{background:var(--card);border:1px solid var(--border);border-radius:4px;padding:26px;display:flex;flex-direction:column}
+.tier.reco{border-color:var(--brass);box-shadow:0 12px 30px rgba(184,134,46,.12)}
+.tier .badge{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--brass-deep);letter-spacing:.1em;margin-bottom:10px}
+.tier h3{font-size:19px;margin:0 0 4px}
+.price{font-family:'Fraunces',serif;font-size:32px;margin:8px 0 4px}
+.price small{font-family:'Inter',sans-serif;font-size:13px;color:var(--slate);font-weight:400}
+.tier ul{list-style:none;padding:0;margin:16px 0;flex:1}
+.tier li{padding:8px 0;border-top:1px dashed var(--border);font-size:13.8px}
+.tier li:first-child{border-top:none}
+.tier a{text-align:center;margin-top:8px}
+.foot-note{font-size:13px;color:var(--slate);margin-top:30px}
+@media(max-width:850px){.tiers{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="container nav">
+<a class="logo" href="index.html"><img src="assets/logo-legalcreat.png" alt="LegalCreat" style="height:34px;display:block"></a>
+<nav class="menu"><a href="offres.html">Nos offres</a><a href="fiches.html">Fiches pratiques</a><a href="tarifs.html">Tarifs</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a><a href="compte.html">Espace client</a><a class="btn btn-primary" href="tunnel-projet.html">Démarrer mon projet</a></nav>
+</div></header>
+
+<section class="hero"><div class="container">
+<h1>Des tarifs lisibles, par dossier</h1>
+<p class="lead">Choisissez votre profil, comparez les trois niveaux d'accompagnement et démarrez directement — le tarif affiché est le tarif final, hors frais de greffe légaux.</p>
+
+<div class="tabs">
+<button class="tab-btn active" onclick="showTab('transport')">SASU / SAS</button>
+<button class="tab-btn" onclick="showTab('holding')">Holding</button>
+<button class="tab-btn" onclick="showTab('sci')">SCI</button>
+<button class="tab-btn" onclick="showTab('sarl')">SARL/EURL</button>
+<button class="tab-btn" onclick="showTab('ei')">Entreprise individuelle</button>
+<button class="tab-btn" onclick="showTab('auto')">Auto-entrepreneur</button>
+</div>
+
+<div class="panel active" id="panel-transport">
+<div class="tiers">
+<div class="tier"><span class="badge">Essentielle</span><h3>Autonome</h3><div class="price">249 € <small>HT</small></div><ul>
+<li>Statuts type SAS/SASU transport</li><li>Dépôt de capital piloté par vos soins</li><li>Assistance par email</li><li>Dossier greffe préparé</li></ul><a class="btn btn-outline" style="border:1px solid var(--ink)" href="tunnel-projet.html">Choisir</a></div>
+<div class="tier reco"><span class="badge">Complète · recommandée</span><h3>Accompagnée</h3><div class="price">à partir de 549 € <small>HT</small></div><ul>
+<li>Tout Essentielle, plus :</li><li>Statuts personnalisés avec entretien</li><li>Dépôt de capital pris en charge</li><li>Dépôt et suivi du dossier au greffe</li><li>Un expert dédié pendant 30 jours</li></ul><a class="btn btn-primary" href="tunnel-projet.html">Choisir</a></div>
+<div class="tier"><span class="badge">Premium</span><h3>Sur-mesure</h3><div class="price">à partir de 890 € <small>HT</small></div><ul>
+<li>Tout Complète, plus :</li><li>Accompagnement permanent d'un expert dédié</li><li>Analyse des licences et autorisations</li><li>Rédaction de contrats-cadres véhicules</li><li>Point stratégique avec un juriste transport</li></ul><a class="btn btn-outline" style="border:1px solid var(--ink)" href="tunnel-projet.html">Choisir</a></div>
+</div>
+</div>
+
+<div class="panel" id="panel-holding">
+<div class="tiers">
+<div class="tier"><span class="badge">Essentielle</span><h3>Autonome</h3><div class="price">349 € <small>HT</small></div><ul>
+<li>Statuts type de holding</li><li>Dépôt de capital piloté par vos soins</li><li>Assistance par email</li><li>Dossier greffe préparé</li></ul><a class="btn btn-outline" style="border:1px solid var(--ink)" href="tunnel-projet.html">Choisir</a></div>
+<div class="tier reco"><span class="badge">Complète · recommandée</span><h3>Accompagnée</h3><div class="price">à partir de 549 € <small>HT</small></div><ul>
+<li>Tout Essentielle, plus :</li><li>Statuts personnalisés avec entretien</li><li>Choix du régime mère-fille expliqué</li><li>Dépôt et suivi du dossier au greffe</li><li>Un expert dédié pendant 30 jours</li></ul><a class="btn btn-primary" href="tunnel-projet.html">Choisir</a></div>
+<div class="tier"><span class="badge">Premium</span><h3>Sur-mesure</h3><div class="price">à partir de 890 € <small>HT</small></div><ul>
+<li>Tout Complète, plus :</li><li>Accompagnement permanent d'un expert dédié</li><li>Pacte d'associés rédigé sur-mesure</li><li>Apport de titres d'une société existante</li><li>Point stratégique avec un juriste</li></ul><a class="btn btn-outline" style="border:1px solid var(--ink)" href="tunnel-projet.html">Choisir</a></div>
+</div>
+</div>
+
+<div class="panel" id="panel-sci">
+<div class="tiers">
+<div class="tier"><span class="badge">Essentielle</span><h3>Autonome</h3><div class="price">229 € <small>HT</small></div><ul>
+<li>Statuts type de SCI</li><li>Dépôt de capital piloté par vos soins</li><li>Assistance par email</li><li>Dossier greffe préparé</li></ul><a class="btn btn-outline" style="border:1px solid var(--ink)" href="tunnel-projet.html">Choisir</a></div>
+<div class="tier reco"><span class="badge">Complète · recommandée</span><h3>Accompagnée</h3><div class="price">à partir de 549 € <small>HT</small></div><ul>
+<li>Tout Essentielle, plus :</li><li>Statuts personnalisés avec entretien</li><li>Clauses de gérance et de majorité adaptées</li><li>Dépôt et suivi du dossier au greffe</li><li>Un expert dédié pendant 30 jours</li></ul><a class="btn btn-primary" href="tunnel-projet.html">Choisir</a></div>
+<div class="tier"><span class="badge">Premium</span><h3>Sur-mesure</h3><div class="price">à partir de 890 € <small>HT</small></div><ul>
+<li>Tout Complète, plus :</li><li>Accompagnement permanent d'un expert dédié</li><li>Anticipation de la transmission patrimoniale</li><li>Répartition fine des parts multi-associés</li><li>Point stratégique avec un juriste</li></ul><a class="btn btn-outline" style="border:1px solid var(--ink)" href="tunnel-projet.html">Choisir</a></div>
+</div>
+</div>
+
+<div class="panel" id="panel-sarl">
+<div class="tiers">
+<div class="tier"><span class="badge">Essentielle</span><h3>Autonome</h3><div class="price">279 € <small>HT</small></div><ul>
+<li>Statuts type de SARL/EURL</li><li>Dépôt de capital piloté par vos soins</li><li>Assistance par email</li><li>Dossier greffe préparé</li></ul><a class="btn btn-outline" style="border:1px solid var(--ink)" href="tunnel-projet.html">Choisir</a></div>
+<div class="tier reco"><span class="badge">Complète · recommandée</span><h3>Accompagnée</h3><div class="price">à partir de 549 € <small>HT</small></div><ul>
+<li>Tout Essentielle, plus :</li><li>Statuts personnalisés avec entretien</li><li>Choix du régime social du gérant expliqué</li><li>Dépôt et suivi du dossier au greffe</li><li>Un expert dédié pendant 30 jours</li></ul><a class="btn btn-primary" href="tunnel-projet.html">Choisir</a></div>
+<div class="tier"><span class="badge">Premium</span><h3>Sur-mesure</h3><div class="price">à partir de 890 € <small>HT</small></div><ul>
+<li>Tout Complète, plus :</li><li>Accompagnement permanent d'un expert dédié</li><li>Répartition fine des parts multi-associés</li><li>Rédaction de clauses d'agrément sur-mesure</li><li>Point stratégique avec un juriste</li></ul><a class="btn btn-outline" style="border:1px solid var(--ink)" href="tunnel-projet.html">Choisir</a></div>
+</div>
+</div>
+
+<div class="panel" id="panel-ei">
+<div class="tiers">
+<div class="tier"><span class="badge">Essentielle</span><h3>Autonome</h3><div class="price">60 € <small>HT</small></div><ul>
+<li>Guide de déclaration en ligne</li><li>Modèles de documents</li><li>Assistance par email</li></ul><a class="btn btn-outline" style="border:1px solid var(--ink)" href="tunnel-projet.html">Choisir</a></div>
+<div class="tier reco"><span class="badge">Complète · recommandée</span><h3>Accompagnée</h3><div class="price">à partir de 549 € <small>HT</small></div><ul>
+<li>Tout Essentielle, plus :</li><li>Déclaration d'activité prise en charge</li><li>Choix du régime fiscal expliqué (IR/IS)</li><li>Un expert dédié pendant 30 jours</li></ul><a class="btn btn-primary" href="tunnel-projet.html">Choisir</a></div>
+<div class="tier"><span class="badge">Premium</span><h3>Sur-mesure</h3><div class="price">à partir de 890 € <small>HT</small></div><ul>
+<li>Tout Complète, plus :</li><li>Accompagnement permanent d'un expert dédié</li><li>Analyse des licences et autorisations transport</li><li>Point stratégique avec un juriste</li></ul><a class="btn btn-outline" style="border:1px solid var(--ink)" href="tunnel-projet.html">Choisir</a></div>
+</div>
+</div>
+
+<div class="panel" id="panel-auto">
+<div class="tiers">
+<div class="tier"><span class="badge">Essentielle</span><h3>Autonome</h3><div class="price">60 € <small>HT</small></div><ul>
+<li>Guide de déclaration en ligne</li><li>Information sur les plafonds applicables</li><li>Assistance par email</li></ul><a class="btn btn-outline" style="border:1px solid var(--ink)" href="tunnel-projet.html">Choisir</a></div>
+<div class="tier reco"><span class="badge">Complète · recommandée</span><h3>Accompagnée</h3><div class="price">à partir de 549 € <small>HT</small></div><ul>
+<li>Tout Essentielle, plus :</li><li>Déclaration de micro-entreprise prise en charge</li><li>Point sur la franchise en base de TVA</li></ul><a class="btn btn-primary" href="tunnel-projet.html">Choisir</a></div>
+<div class="tier"><span class="badge">Premium</span><h3>Sur-mesure</h3><div class="price">à partir de 890 € <small>HT</small></div><ul>
+<li>Tout Complète, plus :</li><li>Accompagnement permanent d'un expert dédié</li><li>Simulation du passage vers un régime réel</li><li>Point stratégique avec un juriste</li></ul><a class="btn btn-outline" style="border:1px solid var(--ink)" href="tunnel-projet.html">Choisir</a></div>
+</div>
+</div>
+
+<div style="background:var(--card);border:1px solid var(--border);border-radius:4px;padding:22px;margin-top:36px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap">
+<div><h3 style="margin:0 0 6px;font-size:17px">Modification statutaire ou fermeture de société</h3><p style="margin:0;color:var(--slate);font-size:13.5px">Transfert de siège, changement de dirigeant, dissolution-liquidation... chaque dossier est différent.</p></div>
+<div style="text-align:right"><div class="price" style="font-size:20px">Sur devis</div><a class="btn btn-primary" href="contact.html" style="margin-top:6px;display:inline-flex">Demander un devis →</a></div>
+</div>
+
+<p class="foot-note">Tarifs indiqués HT, hors frais de publicité légale (annonce) et de greffe, et hors capital social lui-même — ces montants restent à votre charge et sont réglés directement aux organismes concernés.</p>
+</div></section>
+
+<script>
+function showTab(name){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('panel-'+name).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+<script src="lc-config.js"></script>
+<script src="site-widgets.js"></script>
+</body>
+</html>

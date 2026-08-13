@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LegalCreat — Créez votre SAS, SASU, Holding ou SCI</title>
+<meta name="description" content="LegalCreat accompagne la création de SAS/SASU pour entreprises de transport, de holdings et de SCI immobilières : un dossier, deux étapes, un expert dédié." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0B1F3A; --paper:#FBF9F4; --brass:#B8862E; --brass-deep:#8f6a20;
+  --slate:#4B5A70; --border:#E3E0D4; --card:#FFFFFF; --ok:#3A6B52;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Inter',Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.5}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600;letter-spacing:-.01em}
+.mono{font-family:'IBM Plex Mono',monospace;letter-spacing:.02em}
+.container{width:min(1180px,92%);margin:auto}
+a{color:inherit}
+header{background:rgba(251,249,244,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
+.nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:18px 0;gap:14px}
+.logo{font-family:'Fraunces',serif;font-weight:700;font-size:24px;text-decoration:none;color:var(--ink)}
+.logo span{color:var(--brass)}
+.menu{display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+.menu a{text-decoration:none;color:var(--ink);font-size:14px;font-weight:500}
+.menu a:hover{color:var(--brass-deep)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:2px;text-decoration:none;font-weight:600;font-size:14.5px;border:1px solid transparent;cursor:pointer}
+.btn-primary{background:var(--ink);color:#fff}
+.menu a.btn-primary{color:#fff}
+.btn-primary:hover{background:var(--brass-deep)}
+.btn-outline{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn-outline:hover{border-color:var(--brass)}
+
+.hero{padding:76px 0 60px;border-bottom:1px solid var(--border)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:'IBM Plex Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--brass-deep);border:1px solid var(--brass);padding:6px 12px;border-radius:2px;margin-bottom:22px}
+.eyebrow::before{content:"§";font-size:14px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:start}
+h1{font-size:50px;line-height:1.06;margin:0 0 20px;color:var(--ink)}
+.lead{font-size:19px;color:var(--slate);max-width:640px;margin:0 0 30px}
+.actions{display:flex;gap:14px;flex-wrap:wrap}
+
+.dossier-card{background:var(--card);border:1px solid var(--border);border-radius:4px;overflow:hidden}
+.dossier-card .tab{display:flex;background:var(--ink);color:#f4ede0;padding:10px 18px;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;justify-content:space-between}
+.dossier-card .body{padding:24px}
+.dossier-card h3{margin:0 0 6px;font-size:20px}
+.dossier-row{display:flex;justify-content:space-between;padding:12px 0;border-top:1px dashed var(--border);font-size:14px}
+.dossier-row:first-of-type{border-top:none}
+.dossier-row b{font-family:'IBM Plex Mono',monospace;font-weight:500;color:var(--brass-deep)}
+
+section{padding:66px 0}
+.title{font-size:32px;margin:0 0 12px;color:var(--ink)}
+.intro{font-size:17px;color:var(--slate);max-width:780px;margin:0 0 34px}
+
+.offers{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.offer{background:var(--card);border:1px solid var(--border);border-radius:4px;padding:26px;position:relative}
+.offer .num{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--brass-deep);letter-spacing:.1em;margin-bottom:14px;display:block}
+.offer h3{font-size:21px;margin:0 0 10px}
+.offer p{color:var(--slate);font-size:14.5px;margin:0 0 18px}
+.offer a{font-size:14px;font-weight:600;text-decoration:none;color:var(--ink);border-bottom:2px solid var(--brass)}
+
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--border);border-radius:4px;overflow:hidden;background:var(--card)}
+.pstep{padding:26px 22px;border-right:1px solid var(--border)}
+.pstep:last-child{border-right:none}
+.pstep .tag{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--brass-deep);display:block;margin-bottom:10px}
+.pstep h4{margin:0 0 8px;font-size:16.5px;font-family:'Fraunces',serif}
+.pstep p{margin:0;font-size:13.5px;color:var(--slate)}
+
+.cta-band{background:var(--ink);color:#f4ede0;border-radius:4px;padding:44px 40px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.cta-band h2{color:#fff;margin:0 0 8px;font-size:26px}
+.cta-band p{margin:0;color:#cfd6e2;max-width:520px}
+
+footer{padding:34px 0 44px;color:var(--slate);border-top:1px solid var(--border);font-size:13.5px}
+@media(max-width:900px){.hero-grid,.offers,.process{grid-template-columns:1fr} .pstep{border-right:none;border-bottom:1px solid var(--border)} h1{font-size:36px}}
+</style>
+</head>
+<body>
+<header>
+<div class="container nav">
+<a class="logo" href="index.html"><img src="assets/logo-legalcreat.png" alt="LegalCreat" style="height:34px;display:block"></a>
+<nav class="menu">
+<a href="offres.html">Nos offres</a>
+<a href="fiches.html">Fiches pratiques</a>
+<a href="tarifs.html">Tarifs</a>
+<a href="faq.html">FAQ</a>
+<a href="contact.html">Contact</a>
+<a href="compte.html">Espace client</a>
+<a class="btn btn-primary" href="tunnel-projet.html">Démarrer mon projet</a>
+</nav>
+</div>
+</header>
+
+<section class="hero">
+<div class="container hero-grid">
+<div>
+<span class="eyebrow">Dossier n° <span class="mono">2026-TR</span> · Transport, Holding, SCI</span>
+<h1>Un dossier bien monté, pas un formulaire de plus.</h1>
+<p class="lead">LegalCreat rédige et dépose les statuts de votre SAS ou SASU — entreprise de transport, société holding ou SCI immobilière — avec un accompagnement resserré sur ce qui compte vraiment.</p>
+<p style="color:var(--slate);font-size:14.5px;margin:-10px 0 24px">Nous avons une expertise particulière sur la création de sociétés dans le secteur du transport (VTC, taxi, marchandises) — quelle que soit la forme choisie : SAS, SASU, SARL/EURL, entreprise individuelle ou auto-entrepreneur.</p>
+<div class="actions">
+<a class="btn btn-primary" href="tunnel-projet.html">Trouver ma formule →</a>
+<a class="btn btn-outline" href="contact.html">Parler à un expert</a>
+</div>
+</div>
+<div class="dossier-card">
+<div class="tab"><span>PIÈCE 01 — APERÇU DU DOSSIER</span><span>SAS/SASU</span></div>
+<div class="body">
+<h3>Ce que nous préparons pour vous</h3>
+<div class="dossier-row"><span>Statuts sur-mesure</span><b>rédigés</b></div>
+<div class="dossier-row"><span>Dépôt de capital</span><b>piloté</b></div>
+<div class="dossier-row"><span>Annonce légale + Greffe</span><b>déposés</b></div>
+<div class="dossier-row"><span>Immatriculation Kbis</span><b>obtenue</b></div>
+</div>
+</div>
+</div>
+</section>
+
+<section style="padding-top:0">
+<div class="container">
+<div style="border-radius:4px;overflow:hidden;border:1px solid var(--border)">
+<img src="assets/photo-vtc-chauffeur.jpg" alt="Chauffeur VTC devant son véhicule" style="width:100%;display:block;aspect-ratio:16/9;object-fit:cover;object-position:center 20%">
+</div>
+</div>
+</section>
+
+<section>
+<div class="container">
+<h2 class="title">Cinq profils, une seule méthode</h2>
+<p class="intro">Nous nous concentrons volontairement sur les dossiers que nous maîtrisons parfaitement, plutôt que de tout proposer à moitié. Chaque profil ouvre directement sur la création de votre dossier.</p>
+<div class="offers">
+<div class="offer"><span class="num">DOSSIER 01</span><h3>SASU / SAS</h3><p>Structure adaptée aux licences de transport, à la flotte et aux contraintes du secteur (VTC, taxi, marchandises) — notre spécialité.</p><a href="offres.html#transport">Voir le détail →</a></div>
+<div class="offer"><span class="num">DOSSIER 02</span><h3>SARL / EURL</h3><p>Le cadre le plus encadré par la loi, avec un régime social avantageux pour un gérant majoritaire.</p><a href="offres.html#sarl-eurl">Voir le détail →</a></div>
+<div class="offer"><span class="num">DOSSIER 03</span><h3>EI / Auto-entrepreneur</h3><p>Démarrer seul, sans société, avec un formalisme minimal — idéal pour tester une activité.</p><a href="offres.html#ei">Voir le détail →</a></div>
+<div class="offer"><span class="num">DOSSIER 04</span><h3>Holding</h3><p>Montage de la société mère, articulation avec vos filiales, pactes d'associés et gouvernance.</p><a href="offres.html#holding">Voir le détail →</a></div>
+<div class="offer"><span class="num">DOSSIER 05</span><h3>SCI Immobilière</h3><p>Constitution de la SCI, répartition des parts et clauses statutaires adaptées à votre projet patrimonial.</p><a href="offres.html#sci">Voir le détail →</a></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="container">
+<h2 class="title">Le parcours en quatre étapes</h2>
+<p class="intro">Chaque étape ferme une pièce du dossier avant d'ouvrir la suivante — vous savez toujours où vous en êtes.</p>
+<div class="process">
+<div class="pstep"><span class="tag">01 · Qualification</span><h4>Vous décrivez votre projet</h4><p>Deux minutes de questions pour identifier la bonne structure et la bonne formule.</p></div>
+<div class="pstep"><span class="tag">02 · Formule</span><h4>Nous recommandons une offre</h4><p>Un tarif clair, sans surprise, adapté à votre niveau d'accompagnement souhaité.</p></div>
+<div class="pstep"><span class="tag">03 · Dossier</span><h4>Vous complétez les informations</h4><p>Associés, capital, siège, dirigeant : tout est saisi une seule fois, au bon endroit.</p></div>
+<div class="pstep"><span class="tag">04 · Dépôt</span><h4>Nous déposons et suivons</h4><p>Rédaction, formalités et Kbis : vous êtes informé à chaque avancée du greffe.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="container">
+<div class="cta-band">
+<div><h2>Prêt à ouvrir votre dossier ?</h2><p>Le tunnel de qualification prend deux minutes et vous donne une formule et un tarif précis, avant tout engagement.</p></div>
+<a class="btn btn-primary" style="background:var(--brass);" href="tunnel-projet.html">Ouvrir mon dossier →</a>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="container">LegalCreat — Création de SAS, SASU, Holding, SCI, SARL, EURL, entreprise individuelle et auto-entreprise, modification et fermeture de sociétés, pour les professionnels du transport et les porteurs de projet patrimonial. · <a href="mentions-legales.html" style="color:inherit">Mentions légales</a></div>
+</footer>
+<script src="lc-config.js"></script>
+<script src="site-widgets.js"></script>
+</body>
+</html>

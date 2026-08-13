@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LegalCreat — Ouvrir mon dossier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B1F3A;--paper:#FBF9F4;--brass:#B8862E;--brass-deep:#8f6a20;--slate:#4B5A70;--border:#E3E0D4;--card:#FFFFFF;--ok:#3A6B52}
+*{box-sizing:border-box} body{margin:0;font-family:'Inter',Arial,sans-serif;background:var(--paper);color:var(--ink)}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600;letter-spacing:-.01em}
+.container{width:min(880px,92%);margin:auto} a{color:inherit}
+header{padding:18px 0;border-bottom:1px solid var(--border)}
+.logo{font-family:'Fraunces',serif;font-weight:700;font-size:22px;text-decoration:none;color:var(--ink)} .logo span{color:var(--brass)}
+.wrap{padding:44px 0 70px}
+.tabs{display:flex;border:1px solid var(--border);border-bottom:none;border-radius:4px 4px 0 0;overflow:hidden}
+.tabs .t{flex:1;padding:12px 10px;text-align:center;font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.06em;color:var(--slate);background:#f1efe6;border-right:1px solid var(--border)}
+.tabs .t:last-child{border-right:none}
+.tabs .t.done{background:var(--ink);color:#fff}
+.tabs .t.now{background:var(--brass);color:#fff}
+.card{background:var(--card);border:1px solid var(--border);border-radius:0 0 4px 4px;padding:34px}
+.step{display:none} .step.active{display:block}
+h2{font-size:26px;margin:0 0 8px} .sub{color:var(--slate);font-size:15px;margin:0 0 26px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{display:block;width:100%;text-align:left;padding:16px 18px;border-radius:4px;border:1px solid var(--border);background:#fff;cursor:pointer;font-family:'Inter';font-size:15px;font-weight:600;color:var(--ink)}
+.opt small{display:block;font-weight:400;color:var(--slate);font-size:13px;margin-top:4px}
+.opt:hover{border-color:var(--brass)}
+.nav-row{display:flex;justify-content:space-between;margin-top:26px}
+.back{background:none;border:none;color:var(--slate);cursor:pointer;font-size:14px}
+.result-box{background:#fff;border:1px solid var(--brass);border-radius:4px;padding:24px;margin:22px 0}
+.result-box .dossier-id{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--brass-deep);letter-spacing:.08em;margin-bottom:10px}
+.result-box h3{margin:0 0 6px;font-size:20px}
+.price{font-family:'Fraunces',serif;font-size:30px;margin:10px 0 0}
+.price small{font-family:'Inter';font-size:13px;color:var(--slate);font-weight:400}
+.recap-list{list-style:none;margin:18px 0;padding:0}
+.recap-list li{padding:8px 0;border-top:1px dashed var(--border);font-size:14px;display:flex;justify-content:space-between}
+.recap-list li:first-child{border-top:none}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:2px;text-decoration:none;font-weight:600;font-size:14.5px;border:1px solid transparent;cursor:pointer}
+.btn-primary{background:var(--ink);color:#fff}
+.btn-outline{background:#fff;color:var(--ink);border-color:var(--ink)}
+@media(max-width:640px){.options{grid-template-columns:1fr} .tabs .t{font-size:9.5px}}
+</style>
+</head>
+<body>
+<header><div class="container"><a class="logo" href="index.html"><img src="assets/logo-legalcreat.png" alt="LegalCreat" style="height:34px;display:block"></a></div></header>
+<div class="wrap"><div class="container">
+
+<div class="tabs" id="tabs">
+<div class="t now" data-i="0">Pièce 1 · Projet</div>
+<div class="t" data-i="1">Pièce 2 · Situation</div>
+<div class="t" data-i="2">Pièce 3 · Accompagnement</div>
+<div class="t" data-i="3">Pièce 4 · Formule</div>
+</div>
+
+<div class="card">
+
+  <div class="step active" data-step="0">
+    <h2>Quel dossier souhaitez-vous ouvrir ?</h2>
+    <p class="sub">Choisissez la forme juridique qui correspond à votre projet.</p>
+    <div class="options">
+      <button class="opt" onclick="choose('activite','Transport','SASU / SAS')">SASU / SAS<small>Associé unique ou plusieurs associés</small></button>
+      <button class="opt" onclick="choose('activite','Holding','Holding')">Holding<small>Société mère, filiales</small></button>
+      <button class="opt" onclick="choose('activite','SCI','SCI Immobilière')">SCI Immobilière<small>Projet patrimonial</small></button>
+      <button class="opt" onclick="choose('activite','SARL','SARL / EURL')">SARL / EURL<small>Cadre encadré, gérant majoritaire</small></button>
+      <button class="opt" onclick="choose('activite','EI','Entreprise individuelle')">Entreprise individuelle<small>Démarrer seul, sans société</small></button>
+      <button class="opt" onclick="choose('activite','AutoEntrepreneur','Auto-entrepreneur')">Auto-entrepreneur<small>Activité à petite échelle</small></button>
+      <button class="opt" onclick="choose('activite','Indécis','Pas encore décidé')">Je ne sais pas encore<small>On vous aide à choisir</small></button>
+    </div>
+    <div class="options" style="margin-top:10px">
+      <a class="opt" href="contact.html" style="text-decoration:none;display:block">Modifier ma société<small>Sur devis — échange avec un conseiller</small></a>
+      <a class="opt" href="contact.html" style="text-decoration:none;display:block">Fermer ma société<small>Dissolution / liquidation — sur devis</small></a>
+    </div>
+    <p style="background:#eef3f8;border:1px solid #cfdcea;border-radius:4px;padding:12px 16px;font-size:13px;margin-top:18px">LegalCreat dispose d'une expertise particulière dans la création de sociétés pour le secteur du transport (VTC, taxi, marchandises) — quelle que soit la forme choisie ci-dessus : SAS, SASU, SARL/EURL, entreprise individuelle ou auto-entrepreneur.</p>
+  </div>
+
+  <div class="step" data-step="1">
+    <h2>Quelle est votre situation ?</h2>
+    <p class="sub">Cela détermine la structure des statuts et la répartition du capital.</p>
+    <div class="options">
+      <button class="opt" onclick="choose('situation','Seul','Associé unique')">Je suis seul<small>Structure à associé unique</small></button>
+      <button class="opt" onclick="choose('situation','Plusieurs','Plusieurs associés')">Nous sommes plusieurs<small>Répartition du capital à prévoir</small></button>
+      <button class="opt" onclick="choose('situation','Indecis','Pas encore arrêté')">Pas encore arrêté<small>Nous en discutons ensemble</small></button>
+    </div>
+    <div class="nav-row"><button class="back" onclick="prev()">← Retour</button></div>
+  </div>
+
+  <div class="step" data-step="2">
+    <h2>Quel niveau d'accompagnement recherchez-vous ?</h2>
+    <p class="sub">Choisissez le niveau qui correspond à votre disponibilité et à votre besoin de conseil.</p>
+    <div class="options">
+      <button class="opt" onclick="choose('niveau','Autonome','Essentielle — autonome')">Autonome<small>Je gère une partie des formalités</small></button>
+      <button class="opt" onclick="choose('niveau','Accompagne','Complète — accompagnée')">Accompagné<small>Un expert dédié me guide</small></button>
+      <button class="opt" onclick="choose('niveau','Premium','Premium — sur-mesure')">Sur-mesure<small>Montage complexe, conseil approfondi</small></button>
+    </div>
+    <div class="nav-row"><button class="back" onclick="prev()">← Retour</button></div>
+  </div>
+
+  <div class="step" data-step="3">
+    <h2>Votre dossier est qualifié</h2>
+    <p class="sub">Voici la formule que nous recommandons au vu de vos réponses.</p>
+    <div class="result-box">
+      <div class="dossier-id" id="dossierId">DOSSIER N° —</div>
+      <h3 id="formuleTitle">—</h3>
+      <div class="price" id="formulePrice">—</div>
+      <ul class="recap-list" id="recapList"></ul>
+      <p id="premiumPerk" style="display:none;font-size:12.5px;color:var(--brass-deep);margin:12px 0 0;font-weight:600">L'offre Premium / sur-mesure donne accès à un accompagnement permanent d'un expert dédié.</p>
+      <p style="font-size:11.5px;color:var(--slate);margin:10px 0 0">Tarifs HT, hors frais de publicité légale (annonce) et de greffe.</p>
+    </div>
+    <div class="cta">
+      <a class="btn btn-primary" id="ctaDossier" href="dossier-formalites.html">Ouvrir mon dossier de formalités →</a>
+      <a class="btn btn-outline" href="contact.html">Être rappelé par un expert</a>
+    </div>
+  </div>
+
+</div>
+</div></div>
+
+<script>
+const answers = {activite:null, activiteLabel:null, situation:null, situationLabel:null, niveau:null, niveauLabel:null};
+let current = 0;
+const steps = document.querySelectorAll('.step');
+const tabs = document.querySelectorAll('.tabs .t');
+
+const PRICES = {
+  Transport:{Autonome:249,Accompagne:549,Premium:890},
+  Holding:{Autonome:349,Accompagne:549,Premium:890},
+  SCI:{Autonome:229,Accompagne:549,Premium:890},
+  SARL:{Autonome:279,Accompagne:549,Premium:890},
+  EI:{Autonome:60,Accompagne:549,Premium:890},
+  AutoEntrepreneur:{Autonome:60,Accompagne:549,Premium:890},
+  Indécis:{Autonome:249,Accompagne:549,Premium:890}
+};
+const FORMULE_NAME = {Autonome:'Essentielle — autonome', Accompagne:'Complète — accompagnée', Premium:'Premium — sur-mesure'};
+
+function showStep(i){
+  steps.forEach(s=>s.classList.toggle('active', +s.dataset.step===i));
+  tabs.forEach(t=>{
+    const ti=+t.dataset.i;
+    t.classList.toggle('now', ti===i);
+    t.classList.toggle('done', ti<i);
+  });
+  current=i;
+}
+function prev(){ if(current>0) showStep(current-1); }
+
+function choose(key,value,label){
+  answers[key]=value;
+  answers[key+'Label']=label;
+  if(current<3){ showStep(current+1); }
+  if(current===3 || key==='niveau'){ renderResult(); showStep(3); }
+}
+
+function renderResult(){
+  const act = answers.activite || 'Transport';
+  const niv = answers.niveau || 'Accompagne';
+  const price = (PRICES[act] && PRICES[act][niv]) || PRICES.Transport.Accompagne;
+  document.getElementById('formuleTitle').textContent = FORMULE_NAME[niv];
+  const prefix = (niv==='Accompagne'||niv==='Premium') ? 'à partir de ' : '';
+  document.getElementById('formulePrice').innerHTML = prefix + price + ' € <small>HT</small>';
+  document.getElementById('premiumPerk').style.display = (niv==='Premium') ? 'block' : 'none';
+  const id = 'LC-' + (act||'XX').slice(0,2).toUpperCase() + '-' + Math.floor(1000+Math.random()*9000);
+  document.getElementById('dossierId').textContent = 'DOSSIER N° ' + id;
+  const list = document.getElementById('recapList');
+  list.innerHTML = '';
+  const rows = [
+    ['Type de dossier', answers.activiteLabel || '—'],
+    ['Situation', answers.situationLabel || '—'],
+    ['Accompagnement', FORMULE_NAME[niv]]
+  ];
+  rows.forEach(r=>{
+    const li=document.createElement('li');
+    li.innerHTML = '<span>'+r[0]+'</span><b>'+r[1]+'</b>';
+    list.appendChild(li);
+  });
+  document.getElementById('ctaDossier').href = 'dossier-formalites.html?dossier='+id+'&activite='+encodeURIComponent(act);
+}
+showStep(0);
+</script>
+<script src="lc-config.js"></script>
+<script src="site-widgets.js"></script>
+</body>
+</html>

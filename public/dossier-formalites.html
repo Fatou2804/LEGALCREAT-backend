@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LegalCreat — Compléter mon dossier de formalités</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B1F3A;--paper:#FBF9F4;--brass:#B8862E;--brass-deep:#8f6a20;--slate:#4B5A70;--border:#E3E0D4;--card:#FFFFFF;--ok:#3A6B52;--info:#eef3f8}
+*{box-sizing:border-box} body{margin:0;font-family:'Inter',Arial,sans-serif;background:var(--paper);color:var(--ink)}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600;letter-spacing:-.01em}
+.container{width:min(960px,92%);margin:auto} a{color:inherit}
+header{padding:18px 0;border-bottom:1px solid var(--border);display:flex}
+.logo{font-family:'Fraunces',serif;font-weight:700;font-size:22px;text-decoration:none;color:var(--ink)} .logo span{color:var(--brass)}
+.refline{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--brass-deep);margin-left:auto;align-self:center}
+.wrap{padding:36px 0 70px}
+.tabs{display:flex;border:1px solid var(--border);border-bottom:none;border-radius:4px 4px 0 0;overflow:hidden;flex-wrap:wrap}
+.tabs .t{flex:1;min-width:100px;padding:10px 6px;text-align:center;font-family:'IBM Plex Mono',monospace;font-size:10.3px;letter-spacing:.03em;color:var(--slate);background:#f1efe6;border-right:1px solid var(--border);border-bottom:1px solid var(--border)}
+.tabs .t:last-child{border-right:none}
+.tabs .t.done{background:var(--ink);color:#fff}
+.tabs .t.now{background:var(--brass);color:#fff}
+.card{background:var(--card);border:1px solid var(--border);border-radius:0 0 4px 4px;padding:32px}
+.step{display:none} .step.active{display:block}
+h2{font-size:23px;margin:0 0 6px} .sub{color:var(--slate);font-size:14px;margin:0 0 24px}
+.field{margin-bottom:18px}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:5px}
+.help{font-size:12.3px;color:var(--slate);margin:4px 0 0;line-height:1.45}
+.help b{color:var(--brass-deep);font-weight:600}
+input,select{width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:3px;font-size:14.5px;font-family:'Inter';background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--brass);outline-offset:1px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.info-banner{background:var(--info);border:1px solid #cfdcea;border-radius:4px;padding:14px 16px;font-size:13px;color:var(--ink);margin-bottom:22px}
+.info-banner b{color:var(--brass-deep)}
+.assoc-row{border:1px solid var(--border);border-radius:4px;padding:18px;margin-bottom:16px}
+.assoc-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.assoc-head span{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--brass-deep)}
+.rm{background:none;border:none;color:var(--slate);cursor:pointer;font-size:13px}
+.add-btn{background:none;border:1px dashed var(--brass);color:var(--brass-deep);padding:10px 16px;border-radius:3px;cursor:pointer;font-weight:600;font-size:13.5px}
+.nav-row{display:flex;justify-content:space-between;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:2px;text-decoration:none;font-weight:600;font-size:14.5px;border:1px solid transparent;cursor:pointer}
+.btn-primary{background:var(--ink);color:#fff}
+.btn-outline{background:#fff;color:var(--ink);border-color:var(--ink)}
+.back{background:none;border:none;color:var(--slate);cursor:pointer;font-size:14px}
+.recap-block{border:1px solid var(--border);border-radius:4px;padding:18px;margin-bottom:14px}
+.recap-block h4{margin:0 0 10px;font-size:14px;font-family:'IBM Plex Mono',monospace;letter-spacing:.05em;color:var(--brass-deep)}
+.recap-row{display:flex;justify-content:space-between;gap:20px;font-size:13.5px;padding:6px 0;border-top:1px dashed var(--border)}
+.recap-row:first-of-type{border-top:none}
+.recap-row span:first-child{color:var(--slate);flex-shrink:0}
+.recap-row b{text-align:right}
+.checklist{list-style:none;padding:0;margin:0}
+.checklist li{padding:9px 0 9px 24px;position:relative;border-top:1px dashed var(--border);font-size:13.8px}
+.checklist li:first-child{border-top:none}
+.checklist li::before{content:"☐";position:absolute;left:0;color:var(--brass-deep)}
+.confirm{background:#fff;border:1px solid var(--ok);border-radius:4px;padding:20px;text-align:center;margin-top:20px}
+.confirm .id{font-family:'IBM Plex Mono',monospace;color:var(--ok);font-size:13px}
+.conditional{display:none}
+.conditional.show{display:block}
+@media(max-width:700px){.grid2,.grid3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="container" style="display:flex"><a class="logo" href="index.html"><img src="assets/logo-legalcreat.png" alt="LegalCreat" style="height:34px;display:block"></a><span class="refline" id="refline"></span></div></header>
+<div class="wrap"><div class="container">
+
+<div class="tabs" id="tabs">
+<div class="t now" data-i="0">1 · Société</div>
+<div class="t" data-i="1">2 · Siège</div>
+<div class="t" data-i="2">3 · Capital</div>
+<div class="t" data-i="3">4 · Associés</div>
+<div class="t" data-i="4">5 · Dirigeant</div>
+<div class="t" data-i="5">6 · Bénéficiaires</div>
+<div class="t" data-i="6">7 · Récapitulatif</div>
+</div>
+
+<div class="card">
+
+  <!-- 1. SOCIETE -->
+  <div class="step active" data-step="0">
+    <h2>Identité de la société</h2>
+    <p class="sub">Ces éléments servent à rédiger l'en-tête et l'objet des statuts.</p>
+
+    <div class="field"><label>Forme juridique</label>
+      <select id="forme" onchange="toggleActivityFields()"><option value="SASU">SASU</option><option value="SAS">SAS</option><option value="SARL">SARL</option><option value="EURL">EURL</option><option value="SCI">SCI</option><option value="Holding">Holding (SAS/SASU)</option><option value="EI">Entreprise individuelle</option><option value="AutoEntrepreneur">Auto-entrepreneur</option></select>
+      <p class="help">SASU pour un associé unique, SAS dès que vous êtes plusieurs. La SCI ne convient qu'à un objet civil (immobilier), jamais à une activité commerciale.</p>
+    </div>
+
+    <div class="field"><label>Dénomination sociale envisagée</label><input id="denomination" placeholder="Ex : TRANSPORTS DUPONT" />
+      <p class="help">Le nom qui figurera sur le Kbis. Vérifiez sa disponibilité (INPI, Infogreffe) avant de vous y attacher : deux sociétés ne peuvent porter le même nom dans le même secteur.</p>
+    </div>
+
+    <div class="field"><label>Sigle ou nom commercial <span style="font-weight:400;color:var(--slate)">(facultatif)</span></label><input id="sigle" placeholder="Ex : TD Transport" />
+      <p class="help">Le nom sous lequel vous communiquez auprès de vos clients, s'il diffère de la dénomination légale.</p>
+    </div>
+
+    <div class="field"><label>Activité exercée (objet social)</label><input id="activiteObjet" placeholder="Ex : Transport de personnes VTC, location de véhicules avec chauffeur" />
+      <p class="help">Décrivez toutes les activités que vous envisagez, y compris à moyen terme. Un objet trop restrictif imposera une <b>modification statutaire</b> payante le jour où vous diversifiez.</p>
+    </div>
+
+    <div class="conditional" id="field-transport-licence">
+      <div class="field"><label>Disposez-vous déjà d'une licence ou carte professionnelle (transport, VTC, taxi) ?</label>
+        <select id="licenceTransport"><option value="obtenue">Oui, déjà obtenue</option><option value="cours">En cours d'obtention</option><option value="non">Pas encore engagée</option></select>
+        <p class="help">Une activité de transport ne peut démarrer légalement sans l'autorisation professionnelle correspondante — indépendamment de l'immatriculation de la société.</p>
+      </div>
+    </div>
+
+    <div class="conditional" id="field-sci-regime">
+      <div class="field"><label>Régime fiscal envisagé</label>
+        <select id="regimeFiscalSci"><option value="IR">Impôt sur le revenu (IR) — régime par défaut</option><option value="IS">Impôt sur les sociétés (IS) — sur option</option></select>
+        <p class="help">L'IR est le régime par défaut d'une SCI et convient à la location nue. L'option IS peut être pertinente pour de la location meublée ou un projet à fort effet de levier — ce choix est irréversible.</p>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="field"><label>Durée de la société</label><input id="duree" value="99 ans" />
+        <p class="help">99 ans est la durée maximale légale et le choix quasi-systématique — elle est renouvelable.</p>
+      </div>
+      <div class="field"><label>Date de clôture de l'exercice social</label><input id="clotureExercice" placeholder="Ex : 31 décembre" />
+        <p class="help">Le 31 décembre est le choix le plus courant. Une date différente peut se justifier par une activité saisonnière.</p>
+      </div>
+    </div>
+
+    <div class="field"><label>Date de démarrage d'activité souhaitée</label><input id="dateDemarrage" type="date" />
+      <p class="help">Donne le calendrier prévisionnel : comptez 5 à 10 jours ouvrés entre le dépôt du dossier complet et la réception du Kbis.</p>
+    </div>
+
+    <div class="nav-row"><span></span><button class="btn btn-primary" onclick="go(1)">Continuer →</button></div>
+  </div>
+
+  <!-- 2. SIEGE -->
+  <div class="step" data-step="1">
+    <h2>Siège social</h2>
+    <p class="sub">L'adresse du siège figure dans les statuts, sur le Kbis, et détermine le greffe compétent.</p>
+    <div class="field"><label>Adresse</label><input id="adresse" placeholder="N° et rue" /></div>
+    <div class="grid2">
+      <div class="field"><label>Code postal</label><input id="cp" /></div>
+      <div class="field"><label>Ville</label><input id="ville" /></div>
+    </div>
+    <div class="field"><label>Type de domiciliation</label>
+      <select id="domiciliation" onchange="toggleDomiciliation()"><option value="dirigeant">Chez le dirigeant</option><option value="local">Local commercial ou professionnel</option><option value="societe">Société de domiciliation</option></select>
+      <p class="help">La domiciliation chez le dirigeant est gratuite mais reste temporaire si vous êtes locataire (souvent 5 ans renouvelables, sauf clause contraire du bail ou du règlement de copropriété).</p>
+    </div>
+    <div class="conditional show" id="field-titre-occupation">
+      <div class="field"><label>Titre d'occupation du local</label>
+        <select id="titreOccupation"><option value="proprietaire">Vous êtes propriétaire</option><option value="locataire">Vous êtes locataire</option><option value="heberge">Vous êtes hébergé(e) à titre gratuit</option></select>
+        <p class="help">Un justificatif de domicile de moins de 3 mois sera demandé, ainsi qu'une attestation d'hébergement si vous ne payez pas de loyer.</p>
+      </div>
+    </div>
+    <div class="nav-row"><button class="back" onclick="go(0)">← Retour</button><button class="btn btn-primary" onclick="go(2)">Continuer →</button></div>
+  </div>
+
+  <!-- 3. CAPITAL -->
+  <div class="step" data-step="2">
+    <h2>Capital social</h2>
+    <p class="sub">Ces informations conditionnent la rédaction de la clause de capital et le dépôt des fonds.</p>
+    <div class="info-banner conditional" id="ei-capital-banner">Une entreprise individuelle ou un auto-entrepreneur n'a pas de capital social ni d'apports à déclarer : vous pouvez passer directement à l'étape suivante.</div>
+    <div id="capital-fields">
+    <div class="grid2">
+      <div class="field"><label>Montant du capital social (€)</label><input id="capital" type="number" placeholder="Ex : 1000" />
+        <p class="help">1 € symbolique est juridiquement possible en SAS/SASU, mais un capital plus consistant rassure vos partenaires bancaires et vos clients professionnels.</p>
+      </div>
+      <div class="field"><label>Nature des apports</label>
+        <select id="natureApports"><option value="numeraire">Uniquement en numéraire (argent)</option><option value="nature">Uniquement en nature (bien, matériel, véhicule…)</option><option value="mixte">Numéraire et nature</option></select>
+        <p class="help">Un apport en nature supérieur à 30 000 € (ou à la moitié du capital) impose en principe le recours à un commissaire aux apports.</p>
+      </div>
+    </div>
+    <div class="field"><label>Libération du capital en numéraire</label>
+      <select id="liberation"><option value="totale">Libération totale à la constitution</option><option value="partielle">Libération partielle (minimum légal : 20%)</option></select>
+      <p class="help">En SAS/SASU, seuls 20% des apports en numéraire doivent obligatoirement être versés à la création ; le solde peut être appelé dans les 5 ans.</p>
+    </div>
+    <div class="field"><label>Banque ou organisme de dépôt des fonds</label><input id="banqueDepot" placeholder="Ex : Qonto, banque traditionnelle, notaire" />
+      <p class="help">Le certificat de dépôt des fonds délivré par cet organisme est une pièce obligatoire du dossier d'immatriculation.</p>
+    </div>
+    </div>
+    <div class="nav-row"><button class="back" onclick="go(1)">← Retour</button><button class="btn btn-primary" onclick="go(3)">Continuer →</button></div>
+  </div>
+
+  <!-- 4. ASSOCIES -->
+  <div class="step" data-step="3">
+    <h2>Associés</h2>
+    <p class="sub">Un état civil complet pour chaque associé, y compris s'il s'agit de vous-même en SASU.</p>
+    <div class="info-banner conditional" id="ei-associes-banner">Une entreprise individuelle ou un auto-entrepreneur n'a pas d'associés : c'est vous, en votre nom propre, qui exercez l'activité. Passez directement à l'étape Dirigeant, qui reprendra vos coordonnées.</div>
+    <div id="associes-fields">
+    <div class="info-banner">Si un associé est <b>marié(e) sous un régime de communauté</b>, son conjoint peut devoir donner son accord pour l'apport de biens communs (article 1832-2 du Code civil) — c'est pourquoi la situation matrimoniale est demandée ci-dessous.</div>
+    <div id="assocList"></div>
+    <button class="add-btn" onclick="addAssocie()">+ Ajouter un associé</button>
+    </div>
+    <div class="nav-row"><button class="back" onclick="go(2)">← Retour</button><button class="btn btn-primary" onclick="go(4)">Continuer →</button></div>
+  </div>
+
+  <!-- 5. DIRIGEANT -->
+  <div class="step" data-step="4">
+    <h2>Dirigeant / Président</h2>
+    <p class="sub">Ces informations servent à la nomination du dirigeant dans les statuts et à sa déclaration au greffe.</p>
+    <div class="field"><label>Le dirigeant est-il l'un des associés déjà renseignés ?</label>
+      <select id="dirigeantEstAssocie" onchange="toggleDirAssocie()"><option value="non">Non, c'est une autre personne</option><option value="oui">Oui</option></select>
+      <p class="help">Si oui, choisissez lequel ci-dessous : ses informations sont recopiées automatiquement, vous n'avez plus qu'à vérifier.</p>
+    </div>
+    <div class="conditional" id="field-dir-pick">
+      <div class="field"><label>Lequel ?</label>
+        <select id="dirPickAssocie" onchange="fillDirFromAssocie()"><option value="">— Choisir —</option></select>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label>Nom</label><input id="dirNom" /></div>
+      <div class="field"><label>Prénom</label><input id="dirPrenom" /></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label>Date de naissance</label><input id="dirNaissance" type="date" /></div>
+      <div class="field"><label>Lieu de naissance</label><input id="dirLieuNaissance" placeholder="Ville, pays" /></div>
+    </div>
+    <div class="field"><label>Adresse personnelle</label><input id="dirAdresse" /></div>
+    <div class="grid2">
+      <div class="field"><label>Nationalité</label><input id="dirNationalite" value="Française" /></div>
+      <div class="field"><label>Situation matrimoniale</label>
+        <select id="dirSituationMatrimoniale"><option value="celibataire">Célibataire</option><option value="marie">Marié(e)</option><option value="pacse">Pacsé(e)</option><option value="divorce">Divorcé(e)</option><option value="veuf">Veuf / veuve</option></select>
+      </div>
+    </div>
+    <p class="help" style="margin-top:-8px;margin-bottom:16px">Utile en cas d'apport de biens personnels à la société et pour l'attestation de non-condamnation du conjoint le cas échéant.</p>
+    <div class="grid2">
+      <div class="field"><label>Le dirigeant est-il rémunéré au titre du mandat ?</label>
+        <select id="dirRemunere"><option value="non">Non, mandat non rémunéré</option><option value="oui">Oui, mandat rémunéré</option></select>
+        <p class="help">Un président non rémunéré n'est affilié à aucun régime social au titre du mandat. Un président rémunéré relève du régime "assimilé salarié".</p>
+      </div>
+      <div class="field"><label>Durée du mandat</label>
+        <select id="dirDureeMandat"><option value="illimitee">Durée illimitée</option><option value="determinee">Durée déterminée (précisée dans les statuts)</option></select>
+      </div>
+    </div>
+    <div class="field" style="display:flex;gap:10px;align-items:flex-start">
+      <input type="checkbox" id="dirDeclaration" style="width:auto;margin-top:3px" />
+      <label for="dirDeclaration" style="font-weight:400;font-size:13.5px">Le dirigeant atteste sur l'honneur ne faire l'objet d'aucune interdiction, déchéance ou incapacité d'exercer une fonction de direction.</label>
+    </div>
+    <p class="help">Cette déclaration de non-condamnation est une pièce obligatoire du dossier d'immatriculation.</p>
+    <div class="nav-row"><button class="back" onclick="go(3)">← Retour</button><button class="btn btn-primary" onclick="go(5)">Continuer →</button></div>
+  </div>
+
+  <!-- 6. BENEFICIAIRES EFFECTIFS -->
+  <div class="step" data-step="5">
+    <h2>Bénéficiaires effectifs</h2>
+    <p class="sub">Une obligation légale distincte de la liste des associés.</p>
+    <div class="info-banner">Toute personne physique détenant, directement ou indirectement, <b>plus de 25%</b> du capital ou des droits de vote — ou exerçant un contrôle par tout autre moyen — doit être déclarée au <b>registre des bénéficiaires effectifs (RBE)</b> tenu par le greffe.</div>
+    <div id="rbeList"></div>
+    <p class="help" id="rbeHint" style="margin-bottom:16px"></p>
+    <div class="field"><label>Un bénéficiaire effectif exerce-t-il un contrôle par un autre moyen que la détention directe de titres (ex : via une autre société, un pacte d'associés) ?</label>
+      <select id="rbeAutreMoyen"><option value="non">Non</option><option value="oui">Oui — à préciser avec votre conseiller</option></select>
+      <p class="help">C'est notamment le cas dans les montages en holding : le bénéficiaire effectif final peut être la personne physique qui contrôle la société mère.</p>
+    </div>
+    <div class="nav-row"><button class="back" onclick="go(4)">← Retour</button><button class="btn btn-primary" onclick="renderRecap();go(6)">Voir le récapitulatif →</button></div>
+  </div>
+
+  <!-- 7. RECAP -->
+  <div class="step" data-step="6">
+    <h2>Récapitulatif du dossier</h2>
+    <p class="sub">Vérifiez les informations avant transmission à votre conseiller.</p>
+    <div id="recapContainer"></div>
+
+    <div class="recap-block">
+      <h4>Vos coordonnées</h4>
+      <p class="help" style="margin:0 0 14px">Nécessaires pour vous transmettre le lien de paiement et vous recontacter, même si vous ne créez pas de compte.</p>
+      <div class="grid2">
+        <div class="field"><label>Nom</label><input id="contactNom" /></div>
+        <div class="field"><label>Prénom</label><input id="contactPrenom" /></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>Email</label><input id="contactEmail" type="email" /></div>
+        <div class="field"><label>Téléphone</label><input id="contactTelephone" type="tel" /></div>
+      </div>
+    </div>
+
+    <div class="recap-block">
+      <h4>Pièces à réunir de votre côté</h4>
+      <ul class="checklist">
+        <li>Pièce d'identité en cours de validité de chaque associé et du dirigeant</li>
+        <li>Justificatif de domicile du siège social de moins de 3 mois</li>
+        <li>Attestation d'hébergement si le siège est domicilié chez un tiers</li>
+        <li>Certificat de dépôt des fonds délivré par la banque</li>
+        <li>Attestation de non-condamnation et de filiation du dirigeant</li>
+        <li>Justificatif de la licence ou carte professionnelle si activité réglementée</li>
+      </ul>
+    </div>
+
+    <div class="nav-row"><button class="back" onclick="go(5)">← Modifier</button>
+      <button class="btn btn-primary" id="submitBtn" onclick="submitDossier()">Payer et transmettre mon dossier →</button>
+    </div>
+    <p id="submitErr" style="display:none;color:#a33;font-size:13.5px;margin-top:10px"></p>
+    <div class="confirm" id="confirmBox" style="display:none">
+      <p><strong>Dossier transmis.</strong> Votre conseiller LegalCreat revient vers vous sous 24h ouvrées.</p>
+      <p class="id" id="confirmId"></p>
+      <p><a class="btn btn-outline" href="contact.html" style="margin-top:10px">Contacter mon conseiller maintenant</a></p>
+    </div>
+  </div>
+
+</div>
+</div></div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const dossierRef = params.get('dossier') || ('LC-' + Math.floor(1000+Math.random()*9000));
+document.getElementById('refline').textContent = 'DOSSIER ' + dossierRef;
+if(params.get('activite')){
+  const map = {Transport:'SASU', Holding:'Holding', SCI:'SCI'};
+  const f = map[params.get('activite')];
+  if(f) document.getElementById('forme').value = f;
+}
+
+const steps = document.querySelectorAll('.step');
+const tabs = document.querySelectorAll('.tabs .t');
+function go(i){
+  steps.forEach(s=>s.classList.toggle('active', +s.dataset.step===i));
+  tabs.forEach(t=>{
+    const ti=+t.dataset.i;
+    t.classList.toggle('now', ti===i);
+    t.classList.toggle('done', ti<i);
+  });
+  window.scrollTo(0,0);
+}
+
+function toggleActivityFields(){
+  const f = document.getElementById('forme').value;
+  document.getElementById('field-transport-licence').classList.toggle('show', f==='SASU' || f==='SAS' || f==='SARL' || f==='EURL' || f==='Holding' || f==='EI' || f==='AutoEntrepreneur');
+  document.getElementById('field-sci-regime').classList.toggle('show', f==='SCI');
+  const isSolo = (f==='EI' || f==='AutoEntrepreneur');
+  document.getElementById('ei-capital-banner').classList.toggle('show', isSolo);
+  document.getElementById('capital-fields').style.display = isSolo ? 'none' : 'block';
+  document.getElementById('ei-associes-banner').classList.toggle('show', isSolo);
+  document.getElementById('associes-fields').style.display = isSolo ? 'none' : 'block';
+}
+toggleActivityFields();
+
+function toggleDomiciliation(){
+  document.getElementById('field-titre-occupation').classList.toggle('show', document.getElementById('domiciliation').value==='dirigeant');
+}
+
+function toggleDirAssocie(){
+  const show = document.getElementById('dirigeantEstAssocie').value==='oui';
+  document.getElementById('field-dir-pick').classList.toggle('show', show);
+  if(show){
+    const sel = document.getElementById('dirPickAssocie');
+    sel.innerHTML = '<option value="">— Choisir —</option>';
+    document.querySelectorAll('.assoc-row').forEach(row=>{
+      const rid = row.id.replace('row-','');
+      const nom = row.querySelector('input[id$="-nom"]').value;
+      const prenom = row.querySelector('input[id$="-prenom"]').value;
+      const opt = document.createElement('option');
+      opt.value = rid;
+      opt.textContent = (prenom||'')+' '+(nom||'(associé sans nom saisi)');
+      sel.appendChild(opt);
+    });
+  }
+}
+function fillDirFromAssocie(){
+  const rid = document.getElementById('dirPickAssocie').value;
+  if(!rid) return;
+  const get = (suffix)=> (document.getElementById(rid+suffix)||{}).value || '';
+  document.getElementById('dirNom').value = get('-nom');
+  document.getElementById('dirPrenom').value = get('-prenom');
+  document.getElementById('dirNaissance').value = get('-naissance');
+  document.getElementById('dirLieuNaissance').value = get('-lieuNaissance');
+  document.getElementById('dirAdresse').value = get('-adresse');
+  document.getElementById('dirNationalite').value = get('-nationalite') || 'Française';
+  const matri = get('-matrimoniale');
+  document.getElementById('dirSituationMatrimoniale').value = matri.startsWith('marie') ? 'marie' : (matri||'celibataire');
+}
+
+let assocCount = 0;
+function addAssocie(){
+  assocCount++;
+  const id = 'a'+assocCount;
+  const div = document.createElement('div');
+  div.className = 'assoc-row';
+  div.id = 'row-'+id;
+  div.innerHTML = `
+    <div class="assoc-head"><span>ASSOCIÉ ${assocCount}</span><button class="rm" onclick="document.getElementById('row-${id}').remove()">Retirer</button></div>
+    <div class="grid2">
+      <div class="field"><label>Nom</label><input id="${id}-nom" /></div>
+      <div class="field"><label>Prénom</label><input id="${id}-prenom" /></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label>Date de naissance</label><input id="${id}-naissance" type="date" /></div>
+      <div class="field"><label>Lieu de naissance</label><input id="${id}-lieuNaissance" placeholder="Ville, pays" /></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label>Nationalité</label><input id="${id}-nationalite" value="Française" /></div>
+      <div class="field"><label>Adresse personnelle</label><input id="${id}-adresse" /></div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label>Situation matrimoniale</label>
+        <select id="${id}-matrimoniale">
+          <option value="celibataire">Célibataire</option>
+          <option value="marie-communaute">Marié(e) — régime de communauté</option>
+          <option value="marie-separation">Marié(e) — séparation de biens</option>
+          <option value="pacse">Pacsé(e)</option>
+          <option value="divorce">Divorcé(e)</option>
+          <option value="veuf">Veuf / veuve</option>
+        </select>
+        <p class="help">Si régime de communauté : l'accord du conjoint peut être requis pour l'apport de fonds communs.</p>
+      </div>
+      <div class="field"><label>Type d'apport</label>
+        <select id="${id}-typeApport"><option value="numeraire">Numéraire</option><option value="nature">Nature</option><option value="industrie">Industrie (savoir-faire)</option></select>
+        <p class="help">L'apport en industrie ne concourt pas à la formation du capital mais donne droit à des titres spécifiques.</p>
+      </div>
+    </div>
+    <div class="grid3">
+      <div class="field"><label>Montant de l'apport (€)</label><input id="${id}-apport" type="number" /></div>
+      <div class="field"><label>Nombre de titres</label><input id="${id}-titres" type="number" /></div>
+      <div class="field"><label>% de détention</label><input id="${id}-parts" type="number" /></div>
+    </div>`;
+  document.getElementById('assocList').appendChild(div);
+}
+addAssocie();
+
+function renderRecap(){
+  const rows = (title, pairs) => {
+    let html = '<div class="recap-block"><h4>'+title+'</h4>';
+    pairs.forEach(p=>{ html += '<div class="recap-row"><span>'+p[0]+'</span><b>'+(p[1]||'—')+'</b></div>'; });
+    html += '</div>';
+    return html;
+  };
+  let html = '';
+  const forme = document.getElementById('forme').value;
+  const societeRows = [
+    ['Forme juridique', forme],
+    ['Dénomination', document.getElementById('denomination').value],
+    ['Sigle', document.getElementById('sigle').value],
+    ['Activité', document.getElementById('activiteObjet').value],
+    ['Durée', document.getElementById('duree').value],
+    ["Clôture d'exercice", document.getElementById('clotureExercice').value],
+    ['Démarrage souhaité', document.getElementById('dateDemarrage').value]
+  ];
+  if(forme!=='SCI'){
+    societeRows.push(['Licence / carte pro', document.getElementById('licenceTransport').value]);
+  }
+  if(forme==='SCI'){
+    societeRows.push(['Régime fiscal', document.getElementById('regimeFiscalSci').value]);
+  }
+  html += rows('Société', societeRows);
+
+  html += rows('Siège social', [
+    ['Adresse', document.getElementById('adresse').value],
+    ['Ville', (document.getElementById('cp').value||'')+' '+(document.getElementById('ville').value||'')],
+    ['Domiciliation', document.getElementById('domiciliation').selectedOptions[0].text],
+  ]);
+
+  html += rows('Capital social', [
+    ['Montant', (document.getElementById('capital').value||'0')+' €'],
+    ['Nature des apports', document.getElementById('natureApports').selectedOptions[0].text],
+    ['Libération', document.getElementById('liberation').selectedOptions[0].text],
+    ['Banque de dépôt', document.getElementById('banqueDepot').value]
+  ]);
+
+  const assocRows = [];
+  document.querySelectorAll('.assoc-row').forEach((row,idx)=>{
+    const nom = row.querySelector('input[id$="-nom"]').value;
+    const prenom = row.querySelector('input[id$="-prenom"]').value;
+    const parts = row.querySelector('input[id$="-parts"]').value;
+    const apport = row.querySelector('input[id$="-apport"]').value;
+    assocRows.push(['Associé '+(idx+1), (prenom||'')+' '+(nom||'—')+' — '+(apport||'0')+' € — '+(parts||'0')+'%']);
+  });
+  html += rows('Associés', assocRows.length ? assocRows : [['Associés','—']]);
+
+  html += rows('Dirigeant', [
+    ['Nom', (document.getElementById('dirPrenom').value||'')+' '+(document.getElementById('dirNom').value||'')],
+    ['Naissance', (document.getElementById('dirNaissance').value||'—')+' à '+(document.getElementById('dirLieuNaissance').value||'—')],
+    ['Adresse', document.getElementById('dirAdresse').value],
+    ['Situation matrimoniale', document.getElementById('dirSituationMatrimoniale').selectedOptions[0].text],
+    ['Rémunération', document.getElementById('dirRemunere').selectedOptions[0].text],
+    ['Déclaration de non-condamnation', document.getElementById('dirDeclaration').checked ? 'Cochée' : 'Non cochée — à compléter']
+  ]);
+
+  const rbeRows = [];
+  document.querySelectorAll('.assoc-row').forEach((row,idx)=>{
+    const parts = parseFloat(row.querySelector('input[id$="-parts"]').value)||0;
+    const nom = row.querySelector('input[id$="-nom"]').value;
+    const prenom = row.querySelector('input[id$="-prenom"]').value;
+    if(parts>25){ rbeRows.push(['Bénéficiaire effectif', (prenom||'')+' '+(nom||'—')+' ('+parts+'%)']); }
+  });
+  html += rows('Bénéficiaires effectifs (>25%)', rbeRows.length ? rbeRows : [['Détecté automatiquement','Aucun associé au-delà de 25% — à vérifier avec votre conseiller']]);
+
+  document.getElementById('recapContainer').innerHTML = html;
+}
+
+function refreshRbeHint(){
+  const rows = [];
+  document.querySelectorAll('.assoc-row').forEach((row,idx)=>{
+    const parts = parseFloat(row.querySelector('input[id$="-parts"]').value)||0;
+    const nom = row.querySelector('input[id$="-nom"]').value || ('Associé '+(idx+1));
+    if(parts>25) rows.push(nom+' ('+parts+'%)');
+  });
+  const list = document.getElementById('rbeList');
+  list.innerHTML = rows.length
+    ? '<ul class="checklist">'+rows.map(r=>'<li>'+r+'</li>').join('')+'</ul>'
+    : '';
+  document.getElementById('rbeHint').textContent = rows.length
+    ? "Détecté automatiquement à partir des pourcentages de détention saisis à l'étape Associés."
+    : "Aucun associé ne dépasse 25% d'après vos réponses à l'étape Associés — vérifiez malgré tout en cas de détention indirecte.";
+}
+
+document.addEventListener('click', (e)=>{ if(document.querySelector('.step[data-step="5"]').classList.contains('active')) refreshRbeHint(); });
+const origGo = go;
+go = function(i){ origGo(i); if(i===5) refreshRbeHint(); };
+
+// Rassemble TOUTES les informations saisies dans le formulaire, associé par
+// associé, pour qu'elles soient intégralement capturées en base de données.
+function collectFormData(){
+  const val = (id) => (document.getElementById(id)||{}).value || '';
+  const associes = [];
+  document.querySelectorAll('.assoc-row').forEach((row)=>{
+    const rid = row.id.replace('row-','');
+    const get = (suffix) => (document.getElementById(rid+suffix)||{}).value || '';
+    associes.push({
+      nom: get('-nom'), prenom: get('-prenom'), naissance: get('-naissance'),
+      lieuNaissance: get('-lieuNaissance'), nationalite: get('-nationalite'),
+      adresse: get('-adresse'), situationMatrimoniale: get('-matrimoniale'),
+      typeApport: get('-typeApport'), apport: get('-apport'),
+      titres: get('-titres'), parts: get('-parts')
+    });
+  });
+  return {
+    forme: val('forme'), denomination: val('denomination'), sigle: val('sigle'),
+    activiteObjet: val('activiteObjet'), licenceTransport: val('licenceTransport'),
+    regimeFiscalSci: val('regimeFiscalSci'), duree: val('duree'),
+    clotureExercice: val('clotureExercice'), dateDemarrage: val('dateDemarrage'),
+    siege: { adresse: val('adresse'), codePostal: val('cp'), ville: val('ville'),
+             domiciliation: val('domiciliation'), titreOccupation: val('titreOccupation') },
+    capital: { montant: val('capital'), natureApports: val('natureApports'),
+               liberation: val('liberation'), banqueDepot: val('banqueDepot') },
+    associes,
+    dirigeant: { nom: val('dirNom'), prenom: val('dirPrenom'), naissance: val('dirNaissance'),
+                 lieuNaissance: val('dirLieuNaissance'), adresse: val('dirAdresse'),
+                 nationalite: val('dirNationalite'), situationMatrimoniale: val('dirSituationMatrimoniale'),
+                 remunere: val('dirRemunere'), dureeMandat: val('dirDureeMandat'),
+                 declarationNonCondamnation: document.getElementById('dirDeclaration').checked },
+    beneficiairesEffectifs: { autreMoyen: val('rbeAutreMoyen') }
+  };
+}
+
+async function submitDossier(){
+  const nom = document.getElementById('contactNom').value;
+  const prenom = document.getElementById('contactPrenom').value;
+  const email = document.getElementById('contactEmail').value;
+  const telephone = document.getElementById('contactTelephone').value;
+  const errEl = document.getElementById('submitErr');
+  errEl.style.display = 'none';
+
+  if(!nom || !email || !telephone){
+    errEl.textContent = 'Merci de renseigner au moins votre nom, votre email et votre téléphone.';
+    errEl.style.display = 'block';
+    return;
+  }
+
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true; btn.textContent = 'Envoi en cours...';
+
+  try{
+    const res = await fetch((window.LC_API_BASE||'')+'/api/dossiers', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      credentials: 'include', // envoie le cookie de session si le client est connecté
+      body: JSON.stringify({
+        nom, prenom, email, telephone,
+        formeJuridique: document.getElementById('forme').value,
+        formule: 'accompagne', // ou récupérée depuis ?activite= transmis par le tunnel
+        donnees: collectFormData()
+      })
+    });
+    const data = await res.json();
+    if(!res.ok){ throw new Error(data.error || 'Erreur lors de la transmission.'); }
+
+    if(data.checkoutUrl){
+      // Redirection vers la vraie page de paiement Stripe
+      window.location.href = data.checkoutUrl;
+    } else {
+      // Formule gratuite (Essentielle EI/Auto-entrepreneur) : pas de paiement requis
+      document.getElementById('confirmBox').style.display='block';
+      document.getElementById('confirmId').textContent = 'Référence : ' + data.reference;
+      document.querySelector('.confirm').scrollIntoView({behavior:'smooth'});
+    }
+  } catch(err){
+    errEl.textContent = err.message || 'Erreur réseau — réessayez.';
+    errEl.style.display = 'block';
+    btn.disabled = false; btn.textContent = 'Payer et transmettre mon dossier →';
+  }
+}
+</script>
+<script src="lc-config.js"></script>
+<script src="site-widgets.js"></script>
+</body>
+</html>

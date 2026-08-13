@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LegalCreat — Espace client</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B1F3A;--paper:#FBF9F4;--brass:#B8862E;--brass-deep:#8f6a20;--slate:#4B5A70;--border:#E3E0D4;--card:#FFFFFF;--ok:#3A6B52}
+*{box-sizing:border-box} body{margin:0;font-family:'Inter',Arial,sans-serif;background:var(--paper);color:var(--ink)}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600;letter-spacing:-.01em}
+.container{width:min(1000px,92%);margin:auto} a{color:inherit}
+header{background:rgba(251,249,244,.92);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:16px;flex-wrap:wrap}
+.logo{font-family:'Fraunces',serif;font-weight:700;font-size:24px;text-decoration:none;color:var(--ink)} .logo span{color:var(--brass)}
+.menu{display:flex;gap:18px;flex-wrap:wrap;align-items:center} .menu a{text-decoration:none;color:var(--ink);font-size:14px;font-weight:500}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:2px;text-decoration:none;font-weight:600;font-size:14px;border:1px solid transparent;cursor:pointer;font-family:'Inter'}
+.btn-primary{background:var(--ink);color:#fff}
+.menu a.btn-primary{color:#fff}
+.btn-outline{background:#fff;color:var(--ink);border-color:var(--ink)}
+.demo-tag{background:var(--brass);color:#fff;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;padding:6px 12px;text-align:center}
+
+/* auth screens */
+.authwrap{max-width:420px;margin:60px auto;background:var(--card);border:1px solid var(--border);border-radius:4px;padding:34px}
+.authwrap h2{font-size:24px;margin:0 0 6px}
+.authwrap p.sub{color:var(--slate);font-size:14px;margin:0 0 24px}
+.field{margin-bottom:16px} label{display:block;font-size:13px;font-weight:600;margin-bottom:5px}
+input{width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:3px;font-size:14.5px;font-family:'Inter'}
+.switch{text-align:center;margin-top:16px;font-size:13.5px;color:var(--slate)}
+.switch a{color:var(--brass-deep);font-weight:600;text-decoration:none;cursor:pointer}
+.err{color:#a33;font-size:12.5px;margin-top:6px;display:none}
+
+/* dashboard */
+#dash{display:none}
+.dash-head{display:flex;justify-content:space-between;align-items:center;padding:34px 0 6px;flex-wrap:wrap;gap:12px}
+.dash-head h1{font-size:28px;margin:0}
+.dash-head p{color:var(--slate);font-size:14px;margin:4px 0 0}
+.dgrid{display:grid;grid-template-columns:1.3fr .7fr;gap:20px;padding:24px 0 60px}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:4px;padding:22px;margin-bottom:20px}
+.panel h3{font-size:16px;margin:0 0 14px}
+.dossier-status{display:flex;justify-content:space-between;align-items:center;border-top:1px dashed var(--border);padding:12px 0;font-size:14px}
+.dossier-status:first-of-type{border-top:none}
+.tag-status{font-family:'IBM Plex Mono',monospace;font-size:11px;padding:4px 9px;border-radius:2px}
+.tag-done{background:#e5f0e9;color:var(--ok)}
+.tag-pending{background:#fff2df;color:var(--brass-deep)}
+.upload-row{border:1px dashed var(--border);border-radius:4px;padding:16px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.upload-row .lbl{font-size:13.5px;font-weight:600}
+.upload-row .lbl small{display:block;font-weight:400;color:var(--slate);font-size:12px}
+.upload-row input[type=file]{font-size:12.5px}
+.upload-status{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ok)}
+.doc-row{display:flex;justify-content:space-between;padding:10px 0;border-top:1px dashed var(--border);font-size:13.5px}
+.doc-row:first-of-type{border-top:none}
+.doc-row a{color:var(--brass-deep);font-weight:600;text-decoration:none;font-size:12.5px}
+.notice{background:#eef3f8;border:1px solid #cfdcea;border-radius:4px;padding:14px 16px;font-size:13px;margin-bottom:20px}
+.logout{background:none;border:1px solid var(--border);color:var(--slate);padding:9px 14px;border-radius:2px;cursor:pointer;font-size:13px}
+</style>
+</head>
+<body>
+<div class="demo-tag">MAQUETTE — connexion simulée, aucune donnée n'est réellement stockée ni sécurisée à ce stade</div>
+<header><div class="container nav">
+<a class="logo" href="index.html"><img src="assets/logo-legalcreat.png" alt="LegalCreat" style="height:34px;display:block"></a>
+<nav class="menu"><a href="offres.html">Nos offres</a><a href="fiches.html">Fiches pratiques</a><a href="tarifs.html">Tarifs</a><a href="contact.html">Contact</a></nav>
+</div></header>
+
+<div class="container">
+
+<div id="authScreens">
+  <div class="authwrap" id="loginBox">
+    <h2>Connexion</h2>
+    <p class="sub">Retrouvez vos documents et le suivi de votre dossier.</p>
+    <div class="field"><label>Adresse email</label><input id="loginEmail" type="email" placeholder="vous@exemple.fr" /></div>
+    <div class="field"><label>Mot de passe</label><input id="loginPass" type="password" placeholder="••••••••" /></div>
+    <p class="err" id="loginErr">Merci de renseigner un email et un mot de passe.</p>
+    <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="doLogin()">Se connecter →</button>
+    <p class="switch">Pas encore de compte ? <a onclick="showAuth('signup')">Créer un compte</a></p>
+  </div>
+
+  <div class="authwrap" id="signupBox" style="display:none">
+    <h2>Créer mon espace client</h2>
+    <p class="sub">Un compte par dossier, pour retrouver vos pièces à tout moment.</p>
+    <div class="field"><label>Nom complet</label><input id="signupName" placeholder="Votre nom" /></div>
+    <div class="field"><label>Adresse email</label><input id="signupEmail" type="email" placeholder="vous@exemple.fr" /></div>
+    <div class="field"><label>Mot de passe</label><input id="signupPass" type="password" placeholder="8 caractères minimum" /></div>
+    <p class="err" id="signupErr">Merci de compléter tous les champs.</p>
+    <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="doSignup()">Créer mon compte →</button>
+    <p class="switch">Déjà client ? <a onclick="showAuth('login')">Se connecter</a></p>
+  </div>
+</div>
+
+<div id="dash">
+  <div class="dash-head">
+    <div><h1 id="dashHello">Bonjour</h1><p>Voici l'état de votre dossier et vos documents.</p></div>
+    <button class="logout" onclick="doLogout()">Se déconnecter</button>
+  </div>
+  <div class="dgrid">
+    <div>
+      <div class="panel">
+        <h3>Avancement du dossier</h3>
+        <div class="dossier-status"><span>Qualification du projet</span><span class="tag-status tag-done">Terminé</span></div>
+        <div class="dossier-status"><span>Informations transmises</span><span class="tag-status tag-done">Terminé</span></div>
+        <div class="dossier-status"><span>Rédaction des statuts</span><span class="tag-status tag-pending">En cours</span></div>
+        <div class="dossier-status"><span>Dépôt au greffe</span><span class="tag-status tag-pending">À venir</span></div>
+        <div class="dossier-status"><span>Réception du Kbis</span><span class="tag-status tag-pending">À venir</span></div>
+      </div>
+
+      <div class="panel">
+        <h3>Mes documents</h3>
+        <div class="notice">Le dépôt ci-dessous est une démonstration d'interface. Avant mise en production, les fichiers devront être chiffrés et stockés sur un service conforme RGPD (ex. Supabase Storage, Scaleway).</div>
+        <div class="upload-row"><div class="lbl">Pièce d'identité<small>Carte d'identité ou passeport en cours de validité</small></div><input type="file" onchange="markUploaded(this,'cni')" /></div>
+        <div class="upload-row"><div class="lbl">Justificatif de domicile<small>Moins de 3 mois</small></div><input type="file" onchange="markUploaded(this,'domicile')" /></div>
+        <div class="upload-row"><div class="lbl">Certificat de dépôt des fonds<small>Délivré par votre banque</small></div><input type="file" onchange="markUploaded(this,'fonds')" /></div>
+        <div id="uploadList"></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="panel">
+        <h3>Mes statuts</h3>
+        <div class="doc-row"><span>Statuts — version en cours</span><a href="#">Consulter</a></div>
+        <div class="doc-row"><span>Kbis</span><span style="color:var(--slate)">Pas encore disponible</span></div>
+      </div>
+      <div class="panel">
+        <h3>Mon conseiller</h3>
+        <p style="font-size:13.5px;color:var(--slate);margin:0 0 14px">Une question sur votre dossier ?</p>
+        <button class="btn btn-outline" style="width:100%;justify-content:center" onclick="document.getElementById('lcCallOpen').click()">Être rappelé →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+function showAuth(which){
+  document.getElementById('loginBox').style.display = which==='login' ? 'block' : 'none';
+  document.getElementById('signupBox').style.display = which==='signup' ? 'block' : 'none';
+}
+
+function showError(id, msg){
+  const el = document.getElementById(id);
+  el.textContent = msg;
+  el.style.display = 'block';
+}
+
+async function doLogin(){
+  const email = document.getElementById('loginEmail').value;
+  const pass = document.getElementById('loginPass').value;
+  if(!email || !pass){ showError('loginErr', 'Merci de renseigner un email et un mot de passe.'); return; }
+  try{
+    const res = await fetch((window.LC_API_BASE||'')+'/api/auth/login', {
+      method:'POST', headers:{'Content-Type':'application/json'}, credentials:'include',
+      body: JSON.stringify({ email, password: pass })
+    });
+    const data = await res.json();
+    if(!res.ok){ showError('loginErr', data.error || 'Connexion impossible.'); return; }
+    enterDash(data.user);
+  } catch(e){ showError('loginErr', 'Erreur réseau — réessayez.'); }
+}
+
+async function doSignup(){
+  const nomComplet = document.getElementById('signupName').value;
+  const email = document.getElementById('signupEmail').value;
+  const pass = document.getElementById('signupPass').value;
+  if(!nomComplet || !email || !pass){ showError('signupErr', 'Merci de compléter tous les champs.'); return; }
+  try{
+    const res = await fetch((window.LC_API_BASE||'')+'/api/auth/signup', {
+      method:'POST', headers:{'Content-Type':'application/json'}, credentials:'include',
+      body: JSON.stringify({ email, password: pass, nomComplet })
+    });
+    const data = await res.json();
+    if(!res.ok){ showError('signupErr', data.error || 'Création de compte impossible.'); return; }
+    enterDash(data.user);
+  } catch(e){ showError('signupErr', 'Erreur réseau — réessayez.'); }
+}
+
+function enterDash(user){
+  document.getElementById('authScreens').style.display='none';
+  document.getElementById('dash').style.display='block';
+  document.getElementById('dashHello').textContent = 'Bonjour ' + (user.nomComplet || user.email.split('@')[0]);
+}
+
+async function doLogout(){
+  await fetch((window.LC_API_BASE||'')+'/api/auth/logout', { method:'POST', credentials:'include' });
+  document.getElementById('dash').style.display='none';
+  document.getElementById('authScreens').style.display='block';
+  showAuth('login');
+}
+
+// Au chargement : si une session valide existe déjà côté serveur (cookie),
+// on saute directement à l'espace client sans redemander le mot de passe.
+(async function checkSession(){
+  try{
+    const res = await fetch((window.LC_API_BASE||'')+'/api/auth/me', { credentials:'include' });
+    if(res.ok){ const data = await res.json(); enterDash(data.user); }
+  } catch(e){ /* pas connecté, on reste sur l'écran de connexion */ }
+})();
+
+function markUploaded(input, key){
+  if(!input.files.length) return;
+  const list = document.getElementById('uploadList');
+  const row = document.createElement('div');
+  row.className = 'doc-row';
+  row.innerHTML = '<span>'+input.files[0].name+'</span><span class="upload-status">Déposé</span>';
+  list.appendChild(row);
+}
+</script>
+<script src="lc-config.js"></script>
+<script src="site-widgets.js"></script>
+</body>
+</html>

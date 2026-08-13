@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LegalCreat — Contact</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B1F3A;--paper:#FBF9F4;--brass:#B8862E;--brass-deep:#8f6a20;--slate:#4B5A70;--border:#E3E0D4;--card:#FFFFFF}
+*{box-sizing:border-box} body{margin:0;font-family:'Inter',Arial,sans-serif;background:var(--paper);color:var(--ink)}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600;letter-spacing:-.01em}
+.container{width:min(980px,92%);margin:auto} a{color:inherit}
+header{background:rgba(251,249,244,.92);border-bottom:1px solid var(--border);position:sticky;top:0}
+.nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:18px 0;gap:14px}
+.logo{font-family:'Fraunces',serif;font-weight:700;font-size:24px;text-decoration:none;color:var(--ink)} .logo span{color:var(--brass)}
+.menu{display:flex;gap:22px;flex-wrap:wrap;align-items:center} .menu a{text-decoration:none;color:var(--ink);font-size:14px;font-weight:500}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:2px;text-decoration:none;font-weight:600;font-size:14.5px;border:1px solid transparent;cursor:pointer}
+.btn-primary{background:var(--ink);color:#fff}
+.menu a.btn-primary{color:#fff}
+.hero{padding:56px 0 20px} h1{font-size:38px;margin:0 0 10px} .lead{color:var(--slate);font-size:17px;max-width:640px}
+.grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;padding:20px 0 60px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:4px;padding:26px}
+.field{margin-bottom:16px} label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:3px;font-size:14.5px;font-family:'Inter';background:#fff;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+.info-row{display:flex;justify-content:space-between;padding:12px 0;border-top:1px dashed var(--border);font-size:14px}
+.info-row:first-child{border-top:none}
+.info-row b{font-family:'IBM Plex Mono',monospace;font-weight:500;color:var(--brass-deep)}
+@media(max-width:800px){.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="container nav">
+<a class="logo" href="index.html"><img src="assets/logo-legalcreat.png" alt="LegalCreat" style="height:34px;display:block"></a>
+<nav class="menu"><a href="offres.html">Nos offres</a><a href="fiches.html">Fiches pratiques</a><a href="tarifs.html">Tarifs</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a><a href="compte.html">Espace client</a><a class="btn btn-primary" href="tunnel-projet.html">Démarrer mon projet</a></nav>
+</div></header>
+
+<section class="hero"><div class="container">
+<h1>Parlons de votre dossier</h1>
+<p class="lead">Une question avant de démarrer, un dossier déjà ouvert, ou un besoin de modification statutaire : écrivez-nous.</p>
+</div></section>
+
+<section><div class="container grid2">
+<div class="card">
+<form id="contactForm">
+<div class="field"><label>Nom complet</label><input id="cNom" required /></div>
+<div class="field"><label>Email</label><input id="cEmail" type="email" required /></div>
+<div class="field"><label>Téléphone</label><input id="cTelephone" type="tel" /></div>
+<div class="field"><label>Votre besoin</label>
+<select id="cBesoin"><option>Créer une SASU / SAS</option><option>Créer une Holding</option><option>Créer une SCI</option><option>Créer une SARL / EURL</option><option>Créer une entreprise individuelle</option><option>Créer une auto-entreprise</option><option>Modifier ma société</option><option>Fermer ma société (dissolution / liquidation)</option><option>Autre question</option></select>
+</div>
+<div class="field"><label>Décrivez votre projet</label><textarea id="cMessage" placeholder="Quelques lignes suffisent"></textarea></div>
+<button class="btn btn-primary" type="submit">Envoyer ma demande</button>
+<p id="sentMsg" style="display:none;color:#3A6B52;font-size:14px;margin-top:14px">Message envoyé. Nous revenons vers vous sous 24h ouvrées.</p>
+<p id="errMsg" style="display:none;color:#a33;font-size:14px;margin-top:14px"></p>
+</form>
+</div>
+<div class="card">
+<h3 style="margin-top:0">Nous joindre directement</h3>
+<div class="info-row"><span>Email</span><b>contactweb@legalcreat.com</b></div>
+<div class="info-row"><span>Téléphone</span><b>07 45 02 20 08</b></div>
+<div class="info-row"><span>Horaires</span><b>Lun–Ven, 9h–18h</b></div>
+<p style="color:var(--slate);font-size:13.5px;margin-top:18px">Vous préférez avancer seul ? Le tunnel de qualification donne une formule et un tarif en deux minutes.</p>
+<a class="btn btn-primary" href="tunnel-projet.html">Ouvrir mon dossier →</a>
+</div>
+<div style="grid-column:1 / -1"><img src="assets/photo-signature.jpg" alt="Signature d'un document" style="width:100%;aspect-ratio:3/2;object-fit:cover;object-position:center 15%;border-radius:4px;display:block"></div>
+</div></section>
+<script>
+document.getElementById('contactForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const payload = {
+    nom: document.getElementById('cNom').value,
+    email: document.getElementById('cEmail').value,
+    telephone: document.getElementById('cTelephone').value,
+    besoin: document.getElementById('cBesoin').value,
+    message: document.getElementById('cMessage').value
+  };
+  const sentMsg = document.getElementById('sentMsg');
+  const errMsg = document.getElementById('errMsg');
+  sentMsg.style.display='none'; errMsg.style.display='none';
+  try{
+    const res = await fetch((window.LC_API_BASE||'')+'/api/contact', {
+      method:'POST', headers:{'Content-Type':'application/json'}, credentials:'include',
+      body: JSON.stringify(payload)
+    });
+    if(!res.ok){ const d = await res.json(); throw new Error(d.error || 'Erreur'); }
+    sentMsg.style.display='block';
+    document.getElementById('contactForm').reset();
+  } catch(err){
+    errMsg.textContent = "Erreur lors de l'envoi — réessayez ou appelez-nous directement.";
+    errMsg.style.display='block';
+  }
+});
+</script>
+<script src="lc-config.js"></script>
+<script src="site-widgets.js"></script>
+</body>
+</html>

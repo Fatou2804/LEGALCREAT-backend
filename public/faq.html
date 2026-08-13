@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LegalCreat — FAQ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B1F3A;--paper:#FBF9F4;--brass:#B8862E;--brass-deep:#8f6a20;--slate:#4B5A70;--border:#E3E0D4;--card:#FFFFFF}
+*{box-sizing:border-box} body{margin:0;font-family:'Inter',Arial,sans-serif;background:var(--paper);color:var(--ink)}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600;letter-spacing:-.01em}
+.container{width:min(880px,92%);margin:auto} a{color:inherit}
+header{background:rgba(251,249,244,.92);border-bottom:1px solid var(--border);position:sticky;top:0}
+.nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:18px 0;gap:14px}
+.logo{font-family:'Fraunces',serif;font-weight:700;font-size:24px;text-decoration:none;color:var(--ink)} .logo span{color:var(--brass)}
+.menu{display:flex;gap:22px;flex-wrap:wrap;align-items:center} .menu a{text-decoration:none;color:var(--ink);font-size:14px;font-weight:500}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:2px;text-decoration:none;font-weight:600;font-size:14.5px;border:1px solid transparent;cursor:pointer}
+.btn-primary{background:var(--ink);color:#fff}
+.menu a.btn-primary{color:#fff}
+.hero{padding:56px 0 24px} h1{font-size:38px;margin:0 0 10px} .lead{color:var(--slate);font-size:17px;max-width:640px}
+.faq-item{border-top:1px solid var(--border);padding:22px 0}
+.faq-item:last-child{padding-bottom:0}
+.q{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:16.5px;font-weight:600}
+.q::after{content:"+";font-family:'IBM Plex Mono',monospace;color:var(--brass-deep);font-size:20px}
+.faq-item.open .q::after{content:"–"}
+.a{max-height:0;overflow:hidden;color:var(--slate);font-size:14.5px;line-height:1.6}
+.faq-item.open .a{max-height:300px;margin-top:12px}
+.cta-band{background:var(--ink);color:#f4ede0;border-radius:4px;padding:34px;margin:50px 0 20px;text-align:center}
+.cta-band h2{color:#fff;font-size:22px;margin:0 0 16px}
+</style>
+</head>
+<body>
+<header><div class="container nav">
+<a class="logo" href="index.html"><img src="assets/logo-legalcreat.png" alt="LegalCreat" style="height:34px;display:block"></a>
+<nav class="menu"><a href="offres.html">Nos offres</a><a href="fiches.html">Fiches pratiques</a><a href="tarifs.html">Tarifs</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a><a href="compte.html">Espace client</a><a class="btn btn-primary" href="tunnel-projet.html">Démarrer mon projet</a></nav>
+</div></header>
+
+<section class="hero"><div class="container">
+<h1>Questions fréquentes</h1>
+<p class="lead">Les réponses aux questions les plus posées avant l'ouverture d'un dossier SAS, SASU, Holding ou SCI.</p>
+
+<div class="faq-item open"><div class="q" onclick="this.parentElement.classList.toggle('open')">Quelle différence entre SAS et SASU ?</div><div class="a">La SASU est une SAS à associé unique : même souplesse statutaire, mais un seul actionnaire. Nous vous orientons vers l'une ou l'autre selon votre situation dès le tunnel de qualification.</div></div>
+
+<div class="faq-item"><div class="q" onclick="this.parentElement.classList.toggle('open')">Combien de temps prend la création ?</div><div class="a">Comptez en moyenne 5 à 10 jours ouvrés entre la validation de votre formule et la réception de votre Kbis, selon le greffe compétent.</div></div>
+
+<div class="faq-item"><div class="q" onclick="this.parentElement.classList.toggle('open')">Puis-je créer une holding avec des sociétés déjà existantes ?</div><div class="a">Oui. Nous traitons l'apport de titres de vos sociétés opérationnelles à la holding nouvellement créée, avec l'accompagnement Premium.</div></div>
+
+<div class="faq-item"><div class="q" onclick="this.parentElement.classList.toggle('open')">La SCI est-elle adaptée à un projet familial ?</div><div class="a">Oui, c'est l'un des usages les plus fréquents. Nous adaptons la répartition des parts et les clauses de gérance à une configuration familiale ou d'indivision.</div></div>
+
+<div class="faq-item"><div class="q" onclick="this.parentElement.classList.toggle('open')">Que se passe-t-il après le paiement de ma formule ?</div><div class="a">Vous accédez directement au dossier de formalités : un formulaire en quatre parties qui collecte les informations nécessaires à la rédaction de vos statuts.</div></div>
+
+<div class="faq-item"><div class="q" onclick="this.parentElement.classList.toggle('open')">Puis-je modifier ma société après sa création ?</div><div class="a">Oui : transfert de siège, changement de dirigeant, mise à jour statutaire ou ajout d'activité sont pris en charge. Contactez-nous directement pour ce type de dossier.</div></div>
+
+<div class="cta-band"><h2>Une question qui n'est pas ici ?</h2><a class="btn btn-primary" style="background:var(--brass)" href="contact.html">Parler à un expert</a></div>
+</div></section>
+<script src="lc-config.js"></script>
+<script src="site-widgets.js"></script>
+</body>
+</html>
